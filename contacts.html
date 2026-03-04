@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Темная ночь - Контакты</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <a href="index.html" class="logo">
+                🌌 <span>Темная ночь</span>
+            </a>
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+        <hr>
+
+        <div class="content">
+            <h1>Контакты магазина "Темная ночь"</h1>
+
+            <h2>Напишите нам</h2>
+            <form action="#" class="contact-form">
+                <p>Имя: <input type="text" placeholder="Ваше имя"></p>
+                <p>Email: <input type="email" placeholder="Ваш email"></p>
+                <p>Тема: <input type="text" placeholder="Тема сообщения"></p>
+                <p>Сообщение:</p>
+                <textarea rows="5" cols="40" placeholder="Ваше сообщение"></textarea>
+                <br><br>
+                <input type="submit" value="Отправить">
+                <input type="reset" value="Очистить">
+            </form>
+
+            <h2>Адрес</h2>
+            <div class="contact-info">
+                <ul>
+                    <li><strong>Телефон:</strong> +7 (800) 555-35-35</li>
+                    <li><strong>Адрес:</strong> Галактика Млечный Путь, Сектор Альфа-Централь</li>
+                    <li><strong>Email:</strong> info@darknight.ru</li>
+                    <li><strong>Режим работы:</strong> Круглосуточно, 7 дней в неделю</li>
+                    <li><strong>Доставка:</strong> Бесплатная космическая доставка по всей Вселенной</li>
+                </ul>
+            </div>
+
+            <h3>Мы на карте Галактики</h3>
+            <div class="contact-info">
+                <p><em>[Здесь будет интерактивная карта звёздного неба]</em></p>
+                <p>Координаты: Прямое восхождение: 05h 35m 17.3s | Склонение: -05° 23' 28"</p>
+            </div>
+
+            <!-- Калькулятор звёздной величины (Вариант 1) -->
+            <div class="calculator">
+                <h2>✨ Калькулятор звёздной величины</h2>
+                <p>Оцените видимую яркость звезды по её параметрам:</p>
+                <p class="calc-hint"><small>Например, светимость (в солнечных) / (расстояние в парсеках)<sup>2</sup>. Введите выражение, например: <code>1000 / (10*10)</code> (звезда со светимостью 1000 L☉ на расстоянии 10 пк).</small></p>
+                
+                <input type="text" id="calc-display" readonly value="0">
+                <div class="calc-buttons">
+                    <button onclick="appendToDisplay('7')">7</button>
+                    <button onclick="appendToDisplay('8')">8</button>
+                    <button onclick="appendToDisplay('9')">9</button>
+                    <button onclick="appendToDisplay('/')">/</button>
+
+                    <button onclick="appendToDisplay('4')">4</button>
+                    <button onclick="appendToDisplay('5')">5</button>
+                    <button onclick="appendToDisplay('6')">6</button>
+                    <button onclick="appendToDisplay('*')">*</button>
+
+                    <button onclick="appendToDisplay('1')">1</button>
+                    <button onclick="appendToDisplay('2')">2</button>
+                    <button onclick="appendToDisplay('3')">3</button>
+                    <button onclick="appendToDisplay('-')">-</button>
+
+                    <button onclick="appendToDisplay('0')">0</button>
+                    <button onclick="appendToDisplay('.')">.</button>
+                    <button onclick="clearDisplay()">C</button>
+                    <button onclick="appendToDisplay('+')">+</button>
+
+                    <button class="equals" onclick="calculateResult()">=</button>
+                </div>
+                <p class="calc-result-note"><small>Результат — относительная яркость (чем больше число, тем ярче звезда).</small></p>
+            </div>
+        </div>
+        <hr>
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><small>&copy; Все права защищены 2026 Звёздная Галерея "Темная ночь"</small></p>
+            <p><small>Галактика Млечный Путь, Сектор Альфа-Централь</small></p>
+        </div>
+    </div>
+
+    <script>
+        // Функции калькулятора (JavaScript для детей, главы 2,8,10)
+        function appendToDisplay(value) {
+            const display = document.getElementById('calc-display');
+            if (display.value === '0' && value !== '.') {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+
+        function clearDisplay() {
+            document.getElementById('calc-display').value = '0';
+        }
+
+        function calculateResult() {
+            const display = document.getElementById('calc-display');
+            try {
+                let result = eval(display.value);
+                display.value = result;
+            } catch (e) {
+                display.value = 'Ошибка';
+            }
+        }
+    </script>
+</body>
+</html>

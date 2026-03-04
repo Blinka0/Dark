@@ -1,0 +1,470 @@
+/* 2. Фон на всех страницах */
+body {
+    background-color: #f8f8f8;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== НАЧАЛО: СТИЛИ ДЛЯ ЗАДАНИЙ ИЗ МЕТОДИЧКИ ===== */
+
+/* 1a: Контейнер по центру */
+.container {
+    width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 1b: Задать высоту header + существующие стили */
+.header {
+    height: 120px;
+    background-color: #2c1b47;
+    padding: 0 20px;
+    border-bottom: 3px solid #8B00FF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 1c: Отодвинуть логотип от левого края */
+.logo {
+    margin-left: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+/* 1d-e-f: Горизонтальное меню справа */
+.menu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-items: center;
+}
+
+.menu li {
+    margin-right: 25px;
+    font-style: italic;
+    font-size: 20px;
+}
+
+.menu li:last-child {
+    margin-right: 0;
+}
+
+/* Существующие стили меню */
+.menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Псевдоклассы для меню (Задание 1) */
+.menu li a:hover {
+    color: #1896FF;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.menu li a:active {
+    color: #ff4444;
+    transform: translateY(0);
+}
+
+/* 2: Footer на всех страницах */
+.footer {
+    height: 100px; /* 2a: Высота */
+    background-color: #1a0f2e; /* 2b: Новый цвет фона */
+    color: white;
+    text-align: right; /* 2c: Текст справа */
+    padding: 30px 40px 0 0; /* 2c: Отступы сверху и справа */
+    margin-top: auto;
+    border-top: 3px solid #8B00FF;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.footer small {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* 3a: Краткое описание справа от картинки (для страниц товаров) */
+.product-layout {
+    display: flex;
+    gap: 40px;
+    margin: 30px 0;
+}
+
+.product-image-container {
+    flex: 0 0 300px;
+}
+
+.product-info {
+    flex: 1;
+}
+
+/* 3b: Кнопка "Купить" */
+.buy-button {
+    display: inline-block;
+    background-color: #8B00FF;
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+/* 3c: Эффекты для кнопки */
+.buy-button:hover {
+    background-color: #6A00CC;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(139, 0, 255, 0.4);
+}
+
+.buy-button:active {
+    background-color: #4A0099;
+    transform: translateY(0);
+}
+
+/* 4: Каталог - горизонтальное расположение */
+.catalog-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+
+.catalog-item {
+    flex: 0 0 calc(33.333% - 20px);
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.catalog-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.catalog-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* ===== КОНЕЦ: СТИЛИ ДЛЯ ЗАДАНИЙ ИЗ МЕТОДИЧКИ ===== */
+
+/* 4. Страница "Подробное описание товара" */
+.product-title {
+    color: black;
+    font-size: 18px;
+    font-weight: 400;
+    background-color: #eaaeae;
+    padding: 10px;
+    margin: 20px 0;
+}
+
+.short-description {
+    color: #707070;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 16px;
+    margin-bottom: 20px;
+}
+
+.full-description {
+    color: #484343;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+/* Задание 8: первая буква параграфа */
+.full-description::first-letter {
+    font-size: 24px;
+    font-family: 'Georgia', serif;
+    color: #8B00FF;
+    font-weight: bold;
+    float: left;
+    margin-right: 5px;
+    line-height: 1;
+}
+
+.characteristics-list {
+    color: #333;
+    font-size: 15px;
+    line-height: 20px;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.characteristics-list li {
+    margin-bottom: 8px;
+}
+
+/* 5. Страница "Контакты" */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 300px;
+    height: 30px;
+    padding: 5px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Задание 5: заглавные буквы */
+.contact-form input[type="text"],
+.contact-form textarea {
+    text-transform: capitalize;
+}
+
+/* Задание 4: фокус на поле Email */
+.contact-form input[type="email"]:focus {
+    background-color: #f0f8ff;
+    color: #2c1b47;
+    border-color: #8B00FF;
+    box-shadow: 0 0 8px rgba(139, 0, 255, 0.3);
+    outline: none;
+}
+
+.contact-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.contact-form input[type="submit"],
+.contact-form input[type="reset"] {
+    width: 150px;
+    height: 35px;
+    background-color: #8B00FF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+.contact-form input[type="submit"]:hover,
+.contact-form input[type="reset"]:hover {
+    background-color: #6A00CC;
+}
+
+/* 6. Рамка для изображений на странице товара */
+.product-image {
+    border: 2px solid #8B00FF;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 10px 0;
+    max-width: 100%;
+    transition: border 0.3s ease;
+}
+
+/* Задание 7: рамка исчезает при наведении */
+.product-image:hover {
+    border: 2px solid transparent;
+}
+
+/* Дополнительные общие стили */
+h1 {
+    color: #2c1b47;
+    border-bottom: 2px solid #8B00FF;
+    padding-bottom: 10px;
+    margin-top: 20px;
+}
+
+h2 {
+    color: #555;
+    margin-top: 25px;
+}
+
+h3 {
+    color: #444;
+    margin-top: 20px;
+}
+
+.content {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 20px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+/* Стили для обычных списков */
+ul:not(.characteristics-list) {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* ТАБЛИЦЫ (Задание 6, 9-11) */
+.tech-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tech-table th {
+    background-color: #8B00FF;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Задание 11: разная высота для верхней строки */
+.tech-table tr:first-child th {
+    height: 60px;
+}
+
+.tech-table tr:not(:first-child) th {
+    height: 45px;
+    background-color: #eaaeae;
+    color: #333;
+}
+
+.tech-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.tech-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tech-table tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* Таблица для продвинутого задания */
+.advanced-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 30px 0;
+}
+
+.advanced-table th,
+.advanced-table td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+
+.advanced-table th {
+    background-color: #2c1b47;
+    color: white;
+}
+
+/* Пример объединения ячеек */
+.merged-cell {
+    background-color: #e6f7ff;
+}
+
+/* Калькулятор */
+.calculator {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 30px 0;
+    width: 300px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.calculator h2 {
+    margin-top: 0;
+    color: #2c1b47;
+}
+
+#calc-display {
+    width: 100%;
+    height: 40px;
+    font-size: 20px;
+    text-align: right;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #8B00FF;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-buttons button {
+    height: 50px;
+    font-size: 20px;
+    background-color: #8B00FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.calc-buttons button:hover {
+    background-color: #6A00CC;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(139,0,255,0.3);
+}
+
+.calc-buttons button.equals {
+    grid-column: span 4;
+    background-color: #ff6600;
+}
+
+.calc-buttons button.equals:hover {
+    background-color: #cc5200;
+}
